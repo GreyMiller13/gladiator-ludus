@@ -2,6 +2,11 @@
 (function () {
 const canvas = document.querySelector('#menu canvas'), ctx = canvas.getContext('2d');
 let cw=0,ch=0,dpr=1,time=0,last=0,lastImpact=-1,blood=[],bloodMarks=[],lastBloodTime=0,raf=0,resizePending=false;
+// Тонировка канваса CSS-фильтром (brightness/saturate) в Firefox и WebKit пересчитывается
+// по всем пикселям программно на каждый кадр: на 1280x800 это ~39 мс. Если кадры стабильно
+// дороже ~26 мс, снимаем фильтр: сцена становится чуть светлее, зато плавной. В Chrome и
+// Safari фильтр считается на GPU и остаётся.
+let frameCost=0,plainCanvas=false;
 function resize(){cw=innerWidth / uiZoom();ch=innerHeight / uiZoom();dpr=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.round(cw*dpr);canvas.height=Math.round(ch*dpr);}
 function drawArenaDaze(ctx, f, now) {
     if (!f.stunned || f.state !== 'idle') return;
@@ -135,6 +140,12 @@ function frame(now){
  if(resizePending){resize();resizePending=false;}
  const motion=menuMotionEnabled();
  if(motion)time+=Math.min((now-(last||now))/1000,.05);
+ if(motion&&!plainCanvas&&time>1){
+  const dt=now-(last||now);
+  // пропускаем выбросы: возврат на вкладку, первый кадр после паузы
+  if(dt>0&&dt<250)frameCost=frameCost?frameCost*.85+dt*.15:dt;
+  if(frameCost>26){plainCanvas=true;canvas.style.filter='none';}
+ }
  drawFrame(time);
  last=motion?now:0;
  // Статичному меню достаточно одного кадра по запросу.

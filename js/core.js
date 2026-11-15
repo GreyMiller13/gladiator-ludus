@@ -6,6 +6,21 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const chance = p => Math.random() * 100 < p;
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// roundRect появился в Firefox 112 и Safari 16.4; без полифилла баннеры и двор тренировок
+// в старых браузерах падали с TypeError на первом же скруглённом прямоугольнике.
+if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+    const rad = Math.min(typeof r === 'number' ? r : (Array.isArray(r) ? Math.min(...r) : 0), Math.abs(w) / 2, Math.abs(h) / 2);
+    this.moveTo(x + rad, y);
+    this.arcTo(x + w, y, x + w, y + h, rad);
+    this.arcTo(x + w, y + h, x, y + h, rad);
+    this.arcTo(x, y + h, x, y, rad);
+    this.arcTo(x, y, x + w, y, rad);
+    this.closePath();
+    return this;
+  };
+}
 const weightedPick = (keys, weights) => {
   const total = keys.reduce((s, k) => s + weights[k], 0);
   let r = Math.random() * total;
