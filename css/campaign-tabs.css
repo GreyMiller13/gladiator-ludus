@@ -207,7 +207,7 @@
 #game-shell .market-screen .market-origin{font-size:12px;color:var(--sub);margin-top:4px}
 #game-shell .market-screen .market-level{font-size:12px;white-space:nowrap;color:var(--gold);border:1px solid #9d824e77;padding:4px 7px;background:#b59c5e12}
 #game-shell .market-screen .market-body{display:grid;grid-template-columns:42% minmax(0,1fr);min-height:211px}
-#game-shell .market-screen .market-art{position:relative;background:radial-gradient(ellipse at 50% 45%,#68563855,transparent 75%),#151b13;border-right:1px solid #76644844;overflow:hidden}
+#game-shell .market-screen .market-art{position:relative;overflow:hidden}
 #game-shell .market-screen .market-art img{display:block;position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:saturate(.8)}
 #game-shell .market-screen .market-attrs{padding:8px 13px}
 #game-shell .market-screen .market-attrs dl{margin:0}

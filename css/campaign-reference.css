@@ -350,7 +350,7 @@
 .campaign-tabs .market-origin{font-size:12px;color:var(--sub);margin-top:4px}
 .campaign-tabs .market-level{font-size:12px;white-space:nowrap;color:var(--gold);border:1px solid #9d824e77;padding:4px 7px;background:#b59c5e12}
 .campaign-tabs .market-body{display:grid;grid-template-columns:42% minmax(0,1fr);min-height:211px}
-.campaign-tabs .market-art{position:relative;background:radial-gradient(ellipse at 50% 45%,#68563855,transparent 75%),#151b13;border-right:1px solid #76644844;overflow:hidden}
+.campaign-tabs .market-art{position:relative;overflow:hidden}
 .campaign-tabs .market-art img{display:block;position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:saturate(.8)}
 .campaign-tabs .market-attrs{padding:8px 13px}
 .campaign-tabs .market-attrs dl{margin:0}
@@ -653,7 +653,7 @@
 .campaign-tabs .arena-inspect .dialog-head h2{font-size:27px}
 .campaign-tabs .arena-inspect .dialog-body{padding:14px 17px 17px}
 .campaign-tabs .arena-inspect-intro{display:flex;align-items:center;gap:15px;padding-bottom:12px;border-bottom:1px solid #78634455;margin-bottom:12px}
-.campaign-tabs .arena-inspect-intro>img{width:76px;height:108px;object-fit:contain;background:#141b12;border:1px solid #78634455}
+.campaign-tabs .arena-inspect-intro>img{width:76px;height:108px;object-fit:contain}
 .campaign-tabs .arena-inspect-intro h3{font:22px Georgia,serif}
 .campaign-tabs .arena-inspect .arena-inspect-intro p{font-size:12px;margin-top:6px;line-height:1.4}
 .campaign-tabs .arena-inspect-intro strong{font-size:16px;color:var(--gold);font-weight:500}
@@ -690,7 +690,7 @@
 .campaign-tabs .arena-fight .arena-foes .arena-opponent small{font-size:11px}
 .campaign-tabs .arena-fight .arena-foes{gap:10px;margin-bottom:9px}
 .campaign-tabs .arena-duel-layout{display:grid;grid-template-columns:112px minmax(0,1fr);gap:13px;align-items:center;margin-bottom:12px}
-.campaign-tabs .arena-duel-portrait{display:block;padding:0;border:1px solid #79674a55;background:#121a10;min-height:0;overflow:hidden}
+.campaign-tabs .arena-duel-portrait{display:block;padding:0;min-height:0;overflow:hidden}
 .campaign-tabs .arena-duel-portrait img{display:block;width:110px;height:140px;object-fit:contain}
 .campaign-tabs .arena-duel-portrait:disabled,.campaign-tabs .arena-duel-name:disabled{opacity:1}
 .campaign-tabs .arena-duel-name{display:block;width:100%;border:0;padding:0;background:transparent;text-align:left;min-height:0;margin-bottom:12px}
@@ -787,7 +787,7 @@
 .campaign-tabs .arena-fight .arena-fight-note{font-size:11px;line-height:1.4;min-height:31px;margin:0 0 8px;color:var(--dim)}
 .campaign-tabs .arena-fight .arena-foes{display:flex;justify-content:center;align-items:start;gap:0;margin:0 0 12px;min-height:164px}
 .campaign-tabs .arena-fight[data-format] .arena-foes .arena-opponent{flex:0 0 33.333%;width:33.333%;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;padding:0 3px;min-height:0;text-align:center}
-.campaign-tabs .arena-fight[data-format] .arena-foes .arena-opponent img{display:block;width:72px;height:90px;max-width:100%;object-fit:contain;border:1px solid #79674a55;background:#121a10}
+.campaign-tabs .arena-fight[data-format] .arena-foes .arena-opponent img{display:block;width:72px;height:90px;max-width:100%;object-fit:contain}
 .campaign-tabs .arena-fight .arena-foes .arena-opponent>span{width:100%;min-width:0}
 .campaign-tabs .arena-fight .arena-foes .arena-opponent b{font:16px/1.25 Georgia,serif;overflow-wrap:anywhere;min-height:20px}
 .campaign-tabs .arena-fight .arena-foes .arena-opponent small{font-size:11px;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
@@ -810,7 +810,6 @@
 .campaign-tabs .arena-heading-summary{max-width:65%}
 }
 .campaign-tabs .fighter.recruit-card{border:1px dashed #ac91647a;background:radial-gradient(ellipse at 15% 55%,#ac916412,transparent 65%),linear-gradient(125deg,#22291ee6,#171e16e6);cursor:default}
-.campaign-tabs .recruit-card .roster-art{background:radial-gradient(ellipse at 50% 55%,#b69b5e14,transparent 70%)}
 .campaign-tabs .recruit-card .roster-portrait{filter:none;opacity:.7}
 .campaign-tabs .recruit-card .fighter-name{color:#c5b494}
 .campaign-tabs .recruit-card .recruit-placeholder{min-width:0}

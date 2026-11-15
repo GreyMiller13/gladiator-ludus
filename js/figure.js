@@ -1492,12 +1492,7 @@ function portrait(g, w = 96, h = 120, opts = {}) {
   c.width = w * dpr; c.height = h * dpr;
   const ctx = c.getContext('2d');
   ctx.scale(dpr, dpr);
-  const bg = ctx.createRadialGradient(w * 0.45, h * 0.35, 4, w * 0.5, h * 0.5, h * 0.8);
-  bg.addColorStop(0, opts.enemy ? '#3b2420' : '#3d3022'); bg.addColorStop(1, '#0d0a08');
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-  const sand = ctx.createLinearGradient(0, h * 0.82, 0, h);
-  sand.addColorStop(0, 'rgba(150,115,70,0)'); sand.addColorStop(1, 'rgba(150,115,70,.35)');
-  ctx.fillStyle = sand; ctx.fillRect(0, h * 0.75, w, h * 0.25);
+  // Канвас прозрачен: фон бойца задаёт блок, в котором стоит портрет (см. ревизию фонов 2026-11-15).
   const spec = figureSpec(g);
   const sc = opts.bust ? h / 82 : h / 215;
   const gy = opts.bust ? h * 2.1 : h * 0.96;

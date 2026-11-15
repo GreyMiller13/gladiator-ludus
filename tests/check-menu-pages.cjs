@@ -47,7 +47,8 @@ async function checkZoomLayouts(page){
     const r=e.getBoundingClientRect(),name=e.querySelector('.fighter-name').getBoundingClientRect(),sub=e.querySelector('.fighter-sub').getBoundingClientRect();
     const stats=[...e.querySelectorAll('.roster-stats>span')];
     const valuesFit=stats.every(span=>{const box=span.getBoundingClientRect(),value=span.querySelector('b'),range=document.createRange();range.selectNodeContents(value);return range.getBoundingClientRect().right<=box.right+1;});
-    return r.width/z>=264&&r.height/z<=241&&e.scrollWidth<=e.clientWidth+1&&sub.left>=name.right-1&&Math.abs(sub.top-name.top)<1&&valuesFit;
+    // 280: строка золотых метрик + тег в шапке сужают имя, самое длинное имя занимает 4 строки
+    return r.width/z>=264&&r.height/z<=280&&e.scrollWidth<=e.clientWidth+1&&sub.left>=name.right-1&&Math.abs(sub.top-name.top)<1&&valuesFit;
    });
   }));
  }

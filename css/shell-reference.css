@@ -684,7 +684,7 @@
 :is(#game-shell,#modal) .barracks-section{grid-column:1/-1;grid-row:1}
 :is(#game-shell,#modal) .cards{grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:12px}
 :is(#game-shell,#modal) .fighter{display:grid;grid-template-columns:98px minmax(0,1fr) 106px;gap:14px;align-items:stretch;align-self:stretch;padding:0 14px 0 0;min-height:178px;overflow:hidden}
-:is(#game-shell,#modal) .roster-portrait{width:100%;height:100%;min-height:178px;max-height:190px;object-fit:cover;object-position:center;filter:saturate(.85);border-right:1px solid #8d785144}
+:is(#game-shell,#modal) .roster-portrait{width:100%;height:100%;min-height:178px;max-height:190px;object-fit:cover;object-position:center;filter:saturate(.85)}
 :is(#game-shell,#modal) .roster-identity{min-width:0;padding:14px 0 12px;display:flex;flex-direction:column;align-items:flex-start;gap:0}
 :is(#game-shell,#modal) .roster-identity .fighter-name{font-size:24px;line-height:1.1;min-height:0;max-width:none;font-weight:400;margin:0}
 :is(#game-shell,#modal) .roster-identity .fighter-sub{font-size:14px;line-height:1.45;color:#c7b698;margin:7px 0 10px}
@@ -1152,7 +1152,7 @@
 :is(#game-shell,#modal) .profile-head .actions .heal-action{height:40px;min-height:40px}
 }
 :is(#game-shell,#modal) .fighter{grid-template-columns:144px minmax(0,1fr)}
-:is(#game-shell,#modal) .roster-portrait{object-fit:contain;background:#211c14}
+:is(#game-shell,#modal) .roster-portrait{object-fit:contain}
 :is(#game-shell,#modal) .roster-body{gap:8px;padding:10px 11px}
 :is(#game-shell,#modal) .roster-heading{gap:8px}
 :is(#game-shell,#modal) .roster-heading .fighter-name{font-size:22px}
@@ -1575,7 +1575,7 @@
 :is(#game-shell,#modal) .arena-fight .arena-fight-note{font-size:11px;line-height:1.4;min-height:31px;margin:0 0 8px;color:var(--dim)}
 :is(#game-shell,#modal) .arena-fight .arena-foes{display:flex;justify-content:center;align-items:start;gap:0;margin:0 0 12px;min-height:164px}
 :is(#game-shell,#modal) .arena-fight[data-format] .arena-foes .arena-opponent{flex:0 0 33.333%;width:33.333%;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;padding:0 3px;min-height:0;text-align:center}
-:is(#game-shell,#modal) .arena-fight[data-format] .arena-foes .arena-opponent img{display:block;width:72px;height:90px;max-width:100%;object-fit:contain;border:1px solid #79674a55;background:#121a10}
+:is(#game-shell,#modal) .arena-fight[data-format] .arena-foes .arena-opponent img{display:block;width:72px;height:90px;max-width:100%;object-fit:contain}
 :is(#game-shell,#modal) .arena-fight .arena-foes .arena-opponent>span{width:100%;min-width:0}
 :is(#game-shell,#modal) .arena-fight .arena-foes .arena-opponent b{font:16px/1.25 Georgia,serif;overflow-wrap:anywhere;min-height:20px}
 :is(#game-shell,#modal) .arena-fight .arena-foes .arena-opponent small{font-size:11px;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
@@ -1598,8 +1598,6 @@
 :is(#game-shell,#modal) .arena-heading-summary{max-width:65%}
 }
 :is(#game-shell,#modal) .fighter.recruit-card{border:1px dashed #ac91647a;background:radial-gradient(ellipse at 15% 55%,#ac916412,transparent 65%),linear-gradient(125deg,#22291ee6,#171e16e6);cursor:default}
-:is(#game-shell,#modal) .recruit-card .roster-art{background:radial-gradient(ellipse at 50% 55%,#b69b5e14,transparent 70%)}
-:is(#game-shell,#modal) .recruit-card .roster-portrait{filter:none;opacity:.7}
 :is(#game-shell,#modal) .recruit-card .fighter-name{color:#c5b494}
 :is(#game-shell,#modal) .recruit-card .recruit-placeholder{min-width:0}
 :is(#game-shell,#modal) .recruit-card .fighter-sub.recruit-placeholder{width:66px;display:grid;gap:6px;padding-top:3px}

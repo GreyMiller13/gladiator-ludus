@@ -42,24 +42,26 @@ fitNav = function () {}; // Navigation wraps into a mobile drawer, never loses l
 
 function shellCard(g) {
   const st = computeStats(g), xp = xpToNext(g.level);
-  const flag = !g.cls && g.level >= SCHOOL_LEVEL ? 'Выбрать школу' : g.freeAttr ? `Очки: ${g.freeAttr}` : g.cls && g.freeSpec ? `Навыки: ${g.freeSpec}` : `Слава ${g.fame}`;
-  return `<button class="fighter gcard" data-act="openGlad" data-id="${g.id}" aria-label="Открыть бойца ${esc(g.name)}"><div class="roster-art"><img class="roster-portrait" src="${fullFighter(g)}" alt="${esc(g.name)} в снаряжении"></div><div class="roster-body"><div class="roster-heading"><span class="fighter-name">${esc(g.name)}</span><span class="fighter-sub">${clsOf(g).name}<br>${g.level}-й уровень</span></div><div class="roster-status">${shellStatus(g)}<span class="power">Мощь <b>${combatPower(g)}</b></span><span class="roster-flag">${flag}</span></div><div class="roster-stats"><span>Здоровье<b>${st.maxHp}</b></span><span>Урон<b>${st.dmgMin}–${st.dmgMax}</b></span><span>Броня<b>${st.armor}</b></span></div><div class="roster-experience"><div><span>Опыт</span><b>${g.level >= MAX_LEVEL ? 'Высший уровень' : `${g.xp} / ${xp}`}</b></div><div class="xp" role="progressbar" aria-label="Опыт ${esc(g.name)}" aria-valuenow="${Math.min(g.xp, xp)}" aria-valuemin="0" aria-valuemax="${xp}"><span style="width:${g.level >= MAX_LEVEL ? 100 : Math.min(100, g.xp / xp * 100)}%"></span></div></div></div></button>`;
+  // Единая сетка 3×2: золотые метрики над статами. Третья верхняя ячейка — резерв под мораль.
+  const flag = !g.cls && g.level >= SCHOOL_LEVEL ? 'Школа<b>выбрать</b>' : g.freeAttr ? `Очки<b>${g.freeAttr}</b>` : g.cls && g.freeSpec ? `Навыки<b>${g.freeSpec}</b>` : `Слава<b>${g.fame}</b>`;
+  return `<button class="fighter gcard" data-act="openGlad" data-id="${g.id}" aria-label="Открыть бойца ${esc(g.name)}"><div class="roster-art"><img class="roster-portrait" src="${fullFighter(g)}" alt="${esc(g.name)} в снаряжении"></div><div class="roster-body"><div class="roster-heading"><span class="fighter-name">${esc(g.name)}</span>${shellStatus(g)}<span class="fighter-sub">${clsOf(g).name}<br>${g.level}-й уровень</span></div><div class="roster-stats"><span class="gold">Мощь<b>${combatPower(g)}</b></span><span class="gold">${flag}</span><i aria-hidden="true"></i><span>Здоровье<b>${st.maxHp}</b></span><span>Урон<b>${st.dmgMin}–${st.dmgMax}</b></span><span>Броня<b>${st.armor}</b></span></div><div class="roster-experience"><div><span>Опыт</span><b>${g.level >= MAX_LEVEL ? 'Высший уровень' : `${g.xp} / ${xp}`}</b></div><div class="xp" role="progressbar" aria-label="Опыт ${esc(g.name)}" aria-valuenow="${Math.min(g.xp, xp)}" aria-valuemin="0" aria-valuemax="${xp}"><span style="width:${g.level >= MAX_LEVEL ? 100 : Math.min(100, g.xp / xp * 100)}%"></span></div></div></div></button>`;
 }
 
 let shellRecruitPortraitCache;
 function shellRecruitPortrait(){
+ // Мурмиллон-силуэт в тоне скелетон-заглушек: фигура заливается градиентом полос
  if(shellRecruitPortraitCache)return shellRecruitPortraitCache;
  const c=document.createElement('canvas');c.width=240;c.height=340;
  const ctx=c.getContext('2d');
  const spec={cls:'murmillo',look:{skin:0,hair:0,beard:false,bald:true,cloth:0,paint:0,crest:0},m:1,gth:1,weapon:{b:'gladius',q:0},offhand:{b:'scutum',q:0},helmet:{b:'galea',q:0},armor:null,arms:null,legs:null,belt:null,twoHanded:false,ranged:false};
  drawFigure(ctx,spec,stancePose('murmillo'),94,325,{scale:1.5,facing:1});
  ctx.globalCompositeOperation='source-in';
- const shade=ctx.createLinearGradient(0,25,0,340);shade.addColorStop(0,'#b6a37a99');shade.addColorStop(.6,'#83785b66');shade.addColorStop(1,'#665f4633');
- ctx.fillStyle=shade;ctx.fillRect(0,0,240,340);
+ const tone=ctx.createLinearGradient(0,0,240,0);tone.addColorStop(0,'#ac96743b');tone.addColorStop(1,'#ac967418');
+ ctx.fillStyle=tone;ctx.fillRect(0,0,240,340);
  return shellRecruitPortraitCache=c.toDataURL('image/png');
 }
 function shellRecruitCard(){
- return `<article class="fighter recruit-card" aria-label="Новый боец"><div class="roster-art" aria-hidden="true"><img class="roster-portrait" src="${shellRecruitPortrait()}" alt=""></div><div class="roster-body"><div class="roster-heading"><span class="fighter-name">Новый боец</span><span class="fighter-sub recruit-placeholder" aria-hidden="true"><i class="skeleton-bar"></i><i class="skeleton-bar short"></i></span></div><div class="roster-status" aria-hidden="true"><span class="tag recruit-placeholder"><i class="skeleton-bar"></i></span><span class="power recruit-placeholder"><i class="skeleton-bar"></i></span><span class="roster-flag recruit-placeholder"><i class="skeleton-bar short"></i></span></div><div class="roster-stats" aria-hidden="true"><span>Здоровье<b class="skeleton-value"></b></span><span>Урон<b class="skeleton-value"></b></span><span>Броня<b class="skeleton-value"></b></span></div><div class="roster-experience recruit-action"><button data-act="tab" data-tab="market"><span aria-hidden="true">＋</span> Пополнить школу</button></div></div></article>`;
+ return `<article class="fighter recruit-card" aria-label="Новый боец"><div class="roster-art" aria-hidden="true"><img class="roster-portrait" src="${shellRecruitPortrait()}" alt=""></div><div class="roster-body"><div class="roster-heading"><span class="fighter-name">Новый боец</span><span class="tag recruit-placeholder" aria-hidden="true"><i class="skeleton-bar"></i></span><span class="fighter-sub recruit-placeholder" aria-hidden="true"><i class="skeleton-bar"></i><i class="skeleton-bar short"></i></span></div><div class="roster-stats" aria-hidden="true"><span class="gold">Мощь<b class="skeleton-value"></b></span><span class="gold">Слава<b class="skeleton-value"></b></span><i></i><span>Здоровье<b class="skeleton-value"></b></span><span>Урон<b class="skeleton-value"></b></span><span>Броня<b class="skeleton-value"></b></span></div><div class="roster-experience recruit-action"><button data-act="tab" data-tab="market"><span aria-hidden="true">＋</span> Пополнить школу</button></div></div></article>`;
 }
 
 function shellToday() {

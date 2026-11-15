@@ -320,8 +320,8 @@ main { padding: 28px 26px 70px; max-width: 1440px; margin: 0 auto; }
 .kv { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; color: var(--muted); margin-top: 6px; }
 .kv b { color: var(--text); font-weight: 500; }
 
-/* ---------- Портреты: в железной рамке ---------- */
-.portrait { width: 64px; height: 80px; border: 1px solid #0a0605; outline: 1px solid var(--seam2); outline-offset: -3px; background: #0d0907; display: block; flex-shrink: 0; }
+/* ---------- Портреты: без рамки и подложки, фон задаёт блок ---------- */
+.portrait { width: 64px; height: 80px; display: block; flex-shrink: 0; }
 .portrait.sm { width: 44px; height: 55px; outline-offset: -2px; }
 .portrait.lg { width: 150px; height: 190px; }
 
